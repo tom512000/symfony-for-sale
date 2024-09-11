@@ -1,29 +1,27 @@
 # PHP SYMFONY - SYMFONY-FOR-SALE
 
-## Auteurs : SIKORA Tom, CHAFEI Najib
-## Professeur référent : JONQUET Antoine
+## Auteurs
+- SIKORA Tom 
+- CHAFEI Najib
 
-<hr>
+## Professeur référent
+- JONQUET Antoine
 
-### Installation / Configuration
-
+## Installation / Configuration
 1. Cloner le projet
-```shell
-git clone https://iut-info.univ-reims.fr/gitlab/chaf0020/symfony-for-sale
-```
-
+    ```shell
+    git clone https://iut-info.univ-reims.fr/gitlab/chaf0020/symfony-for-sale
+    ```
 2. Lancer le serveur
-```shell
-symfony local:server:start
-```
-
+    ```shell
+    symfony local:server:start
+    ```
 3. Installer les dépendances
-```shell
-composer install
-```
+    ```shell
+    composer install
+    ```
 
-### Scripts Composer
-
+## Scripts Composer
 - `start`: Start the Symfony local web server,
 - `test:csfixer`: Check coding standards with PHP CS Fixer,
 - `fix:csfixer`: Fix coding standards with PHP CS Fixer,

@@ -3,16 +3,15 @@
 {% block title %}Advertisements{% endblock %}
 
 {% block body %}
-    <div>
-        <h1>Advertisements</h1>
-
+    <div class="list-group">
         {% for advertisement in advertisements %}
-            <div>
-                <h2>
-                    <a href="/advertisement/{{ advertisement.id }}">{{ advertisement.title }}</a>
-                </h2>
-                <p>{{ advertisement.createdAt|date('Y-m-d H:i:s') }}</p>
-            </div>
+            <a href="/advertisement/{{ advertisement.id }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                    <div class="fw-bold">{{ advertisement.title }}</div>
+                    {{ advertisement.createdAt|date('H:i:s d-m-Y') }}
+                </div>
+                <span class="badge text-bg-primary rounded-pill">{{ advertisement.id }}</span>
+            </a>
         {% endfor %}
     </div>
 {% endblock %}

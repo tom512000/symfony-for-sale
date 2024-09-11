@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Advertisements{% endblock %}
+
+{% block body %}
+    <div>
+        <h1>Advertisements</h1>
+
+        {% for advertisement in advertisements %}
+            <div>
+                <h2>
+                    <a href="/advertisement/{{ advertisement.id }}">{{ advertisement.title }}</a>
+                </h2>
+                <p>{{ advertisement.createdAt|date('Y-m-d H:i:s') }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

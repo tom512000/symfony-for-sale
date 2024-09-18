@@ -9,6 +9,11 @@
             <p class="card-text">{{ advertisement.description }}</p>
             <p class="btn btn-primary">{{ advertisement.price }} &euro;</p>
             <p class="btn btn-secondary">{{ advertisement.createdAt|date('H:i:s d-m-Y') }}</p>
+            {% if (advertisement.updatedAt) %}
+                <p class="btn btn-success">{{ advertisement.updatedAt|date('H:i:s d-m-Y') }}</p>
+            {% else %}
+                <p class="btn btn-danger">Pas de date de modification !</p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

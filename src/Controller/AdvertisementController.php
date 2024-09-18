@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Advertisement;
+use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -18,11 +21,54 @@ class AdvertisementController extends AbstractController
         ]);
     }
 
-    #[Route('/advertisement/{id}', name: 'app_advertisement_show', requirements: ['advertisement' => '\d+'])]
+    #[Route('/advertisement/new', name: 'app_advertisement_new')]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(AdvertisementType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $advertisement = $form->getData();
+            $entityManager->persist($advertisement);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_advertisement_show', [
+                'id' => $advertisement->getId(),
+            ]);
+        }
+
+        return $this->render('advertisement/new.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/advertisement/{id<\d+>}', name: 'app_advertisement_show')]
     public function show(Advertisement $advertisement): Response
     {
         return $this->render('advertisement/show.html.twig', [
             'advertisement' => $advertisement,
+        ]);
+    }
+
+    #[Route('advertisement/{id<\d+>}/edit', name: 'app_advertisement_update')]
+    public function edit(EntityManagerInterface $entityManager, Request $request, Advertisement $advertisement): Response
+    {
+        $form = $this->createForm(AdvertisementType::class, $advertisement);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $advertisement = $form->getData();
+            $advertisement->setUpdatedAt(new \DateTimeImmutable());
+
+            $entityManager->persist($advertisement);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_advertisement_show', [
+                'id' => $advertisement->getId(),
+            ]);
+        }
+
+        return $this->render('advertisement/edit.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }

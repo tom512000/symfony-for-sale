@@ -30,12 +30,6 @@ class AdvertisementType extends AbstractType
                     'min' => 0,
                 ],
             ])
-            ->add('createdAt', null, [
-                'widget' => 'single_text',
-            ])
-            ->add('updatedAt', null, [
-                'widget' => 'single_text',
-            ])
             ->add('location', TextType::class, [
                 'attr' => [
                     'min' => 2,

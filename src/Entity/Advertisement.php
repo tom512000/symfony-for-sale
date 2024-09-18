@@ -34,12 +34,16 @@ class Advertisement
     )]
     private ?string $description = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'integer')]
     #[Assert\PositiveOrZero]
+    #[Assert\Length(
+        min: 0,
+        minMessage: 'Your location must be at least {{ limit }} characters long',
+    )]
     private ?int $price = null;
 
     #[ORM\Column]
-    #[Gedmo\Timestampable]
+    #[Gedmo\Timestampable(on: 'create')]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(nullable: true)]

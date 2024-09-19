@@ -42,7 +42,7 @@ class AdvertisementController extends AbstractController
         ]);
     }
 
-    #[Route('/advertisement/{id<\d+>}', name: 'app_advertisement_show')]
+    #[Route('/advertisement/{id<\d+>}', name: 'app_advertisement_show', methods: ['GET'])]
     public function show(Advertisement $advertisement): Response
     {
         return $this->render('advertisement/show.html.twig', [
@@ -70,5 +70,16 @@ class AdvertisementController extends AbstractController
         return $this->render('advertisement/edit.html.twig', [
             'form' => $form->createView(),
         ]);
+    }
+
+    #[Route('advertisement/{id<\d+>}/delete', name: 'app_advertisement_delete', methods: ['POST'])]
+    public function delete(Request $request, Advertisement $advertisement, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$advertisement->getId(), $request->request->get('_token'))) {
+            $entityManager->remove($advertisement);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_advertisement', [], Response::HTTP_SEE_OTHER);
     }
 }

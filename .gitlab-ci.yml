@@ -1,0 +1,18 @@
+stages:
+  - test
+
+test:
+  stage: test
+  tags:
+    - php8.3
+    - composer
+  script:
+    - composer install --prefer-dist --no-progress --no-suggest --no-interaction
+    - vendor/bin/codecept run
+
+  artifacts:
+    when: on_failure
+    paths:
+      - tests/_output/
+    exclude:
+      - tests/_output/.gitignore

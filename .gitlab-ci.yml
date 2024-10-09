@@ -7,7 +7,6 @@ test:
     - php8.3
     - composer
   script:
-    - curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer;
     - composer install --prefer-dist --no-progress --no-suggest --no-interaction
     - composer test
 

@@ -8,7 +8,7 @@ test:
     - composer
   script:
     - composer install --prefer-dist --no-progress --no-suggest --no-interaction
-    - vendor/bin/codecept run
+    - composer test
 
   artifacts:
     when: on_failure

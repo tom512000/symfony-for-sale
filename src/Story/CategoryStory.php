@@ -31,7 +31,7 @@ final class CategoryStory extends Story
                     $categoryName = trim($line);
 
                     if (!empty($categoryName)) {
-                        $categoryName.array_push($categoryList);
+                        $categoryList[] = $categoryName;
                     }
                 }
 
@@ -41,14 +41,15 @@ final class CategoryStory extends Story
             throw new \Exception("Fichier non trouvé : $filePath");
         }
 
-        $firstCategory = array_shift($categoryList);
         $this->addState('category_without_advertisement', CategoryFactory::new([
-            'name' => $firstCategory,
-        ]
-        ));
+            'name' => $categoryList[0],
+        ]));
 
-        $this->addToPool('categories', CategoryFactory::new([
-            'name' => $categoryList,
-        ])->many(count($categoryList)));
+        $remainingCategories = array_slice($categoryList, 1);
+        $this->addToPool('categories', CategoryFactory::new()->many(count($remainingCategories) - 1)->create(function (int $i) use ($remainingCategories) {
+            return [
+                'name' => $remainingCategories[$i],
+            ];
+        }));
     }
 }

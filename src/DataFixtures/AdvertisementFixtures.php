@@ -12,11 +12,11 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        $categories = CategoryStory::get('categories');
+        $categories = CategoryStory::getPool('categories');
 
-        AdvertisementFactory::createMany(20, function () use ($categories) {
+        AdvertisementFactory::createMany(10, function () use ($categories) {
             return [
-                'category' => $categories->random(),
+                'category' => $categories[array_rand($categories)],
             ];
         });
 

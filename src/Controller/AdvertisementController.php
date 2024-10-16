@@ -6,6 +6,7 @@ use App\Entity\Advertisement;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,9 +15,15 @@ use Symfony\Component\Routing\Attribute\Route;
 class AdvertisementController extends AbstractController
 {
     #[Route('/advertisement', name: 'app_advertisement')]
-    public function index(AdvertisementRepository $advertisementRepository): Response
+    public function index(AdvertisementRepository $advertisementRepository, PaginatorInterface $paginator, Request $request): Response
     {
+        $pagination = $paginator->paginate(
+            $request->query->getInt('page', 1),
+            15
+        );
+
         return $this->render('advertisement/index.html.twig', [
+            'pagination' => $pagination,
             'advertisements' => $advertisementRepository->findAllOrderedByDateWithCategory(),
         ]);
     }

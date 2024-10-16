@@ -19,6 +19,11 @@
         {{ form_widget(form.location, {attr: {class: 'form-control'}}) }}
         {{ form_errors(form.location) }}
     </div>
+    <div class="col-md-6">
+        {{ form_label(form.category, 'Catégorie', {label_attr: {class: 'form-label'}}) }}
+        {{ form_widget(form.category, {attr: {class: 'form-control'}}) }}
+        {{ form_errors(form.category) }}
+    </div>
     <div class="col-12">
         <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
     </div>

@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Advertisement;
+use App\Entity\Category;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -35,6 +37,10 @@ class AdvertisementType extends AbstractType
                     'min' => 2,
                     'max' => 100,
                 ],
+            ])
+            ->add('category', EntityType::class, [
+                'class' => Category::class,
+                'choice_label' => 'name',
             ])
         ;
     }

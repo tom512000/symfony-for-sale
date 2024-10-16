@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Factory\AdvertisementFactory;
+use App\Story\CategoryStory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -11,7 +12,15 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        AdvertisementFactory::createMany(500);
+        $categories = CategoryStory::get('categories');
+
+        AdvertisementFactory::createMany(20, function () use ($categories) {
+            return [
+                'category' => $categories->random(),
+            ];
+        });
+
+        $manager->flush();
     }
 
     public function getDependencies(): array

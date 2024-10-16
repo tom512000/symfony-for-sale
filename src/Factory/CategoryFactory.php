@@ -28,7 +28,7 @@ final class CategoryFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'name' => '',
+            'name' => self::faker()->word,
         ];
     }
 

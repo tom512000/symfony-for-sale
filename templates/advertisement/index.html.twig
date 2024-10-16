@@ -5,13 +5,17 @@
 {% block body %}
     <div class="list-group">
         {% for advertisement in advertisements %}
-            <a href="/advertisement/{{ advertisement.id }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
                 <div class="ms-2 me-auto">
                     <div class="fw-bold">{{ advertisement.title }}</div>
-                    {{ advertisement.createdAt|date('H:i:s d-m-Y') }}
+                    <div>
+                        <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}">{{ advertisement.category.name }}</a> -
+                        {{ advertisement.createdAt|date('H:i:s d-m-Y') }} -
+                        <a href="/advertisement/{{ advertisement.id }}">Voir</a>
+                    </div>
                 </div>
                 <span class="badge text-bg-primary rounded-pill">{{ advertisement.id }}</span>
-            </a>
+            </div>
         {% endfor %}
     </div>
 {% endblock %}

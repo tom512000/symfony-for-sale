@@ -14,9 +14,12 @@
             {% else %}
                 <p class="btn btn-danger">Pas de date de modification !</p>
             {% endif %}
-                <a href="{{ path('app_advertisement_update', {id: advertisement.id}) }}" class="btn btn-warning">Modifier cette annonce</a>
+            <p class="btn btn-secondary">{{ advertisement.category.name }}</p>
 
-            {{ include('advertisement/_delete.html.twig', {advertisement: advertisement}) }}
+            <div class="d-flex gap-2">
+                <a href="{{ path('app_advertisement_update', {id: advertisement.id}) }}" class="btn btn-warning">Modifier cette annonce</a>
+                {{ include('advertisement/_delete.html.twig', {advertisement: advertisement}) }}
+            </div>
         </div>
     </div>
 {% endblock %}

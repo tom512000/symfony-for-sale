@@ -17,7 +17,7 @@ class AdvertisementController extends AbstractController
     public function index(AdvertisementRepository $advertisementRepository): Response
     {
         return $this->render('advertisement/index.html.twig', [
-            'advertisements' => $advertisementRepository->findAllOrderedByDate(),
+            'advertisements' => $advertisementRepository->findAllOrderedByDateWithCategory(),
         ]);
     }
 

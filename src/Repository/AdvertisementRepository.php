@@ -23,4 +23,14 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function findAllOrderedByDateWithCategory(): mixed
+    {
+        return $this->createQueryBuilder('a')
+            ->leftJoin('a.Category', 'c')
+            ->addSelect('c')
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

@@ -17,14 +17,17 @@ class AdvertisementController extends AbstractController
     #[Route('/advertisement', name: 'app_advertisement')]
     public function index(AdvertisementRepository $advertisementRepository, PaginatorInterface $paginator, Request $request): Response
     {
+        $query = $advertisementRepository->createQueryBuilder('a')
+            ->getQuery();
+
         $pagination = $paginator->paginate(
+            $query,
             $request->query->getInt('page', 1),
-            15
+            10
         );
 
         return $this->render('advertisement/index.html.twig', [
             'pagination' => $pagination,
-            'advertisements' => $advertisementRepository->findAllOrderedByDateWithCategory(),
         ]);
     }
 

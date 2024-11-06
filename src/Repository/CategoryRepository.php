@@ -19,7 +19,7 @@ class CategoryRepository extends ServiceEntityRepository
     /**
      * @return Category[] Returns an array of Category objects
      */
-    public function findAllCategories(): array
+    public function queryAllCategories(): array
     {
         return $this->createQueryBuilder('c')
             ->orderBy('c.name', 'ASC')

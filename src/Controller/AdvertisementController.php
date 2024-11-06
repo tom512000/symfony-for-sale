@@ -7,6 +7,7 @@ use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -52,16 +53,22 @@ class AdvertisementController extends AbstractController
     }
 
     #[Route('/advertisement/{id<\d+>}', name: 'app_advertisement_show', methods: ['GET'])]
-    public function show(Advertisement $advertisement): Response
-    {
+    public function show(
+        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')]
+        Advertisement $advertisement,
+    ): Response {
         return $this->render('advertisement/show.html.twig', [
             'advertisement' => $advertisement,
         ]);
     }
 
     #[Route('advertisement/{id<\d+>}/edit', name: 'app_advertisement_update')]
-    public function edit(EntityManagerInterface $entityManager, Request $request, Advertisement $advertisement): Response
-    {
+    public function edit(
+        EntityManagerInterface $entityManager,
+        Request $request,
+        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')]
+        Advertisement $advertisement,
+    ): Response {
         $form = $this->createForm(AdvertisementType::class, $advertisement);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {

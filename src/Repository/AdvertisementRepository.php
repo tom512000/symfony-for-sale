@@ -43,4 +43,15 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->setParameter('id', $category->getId())
             ->getQuery();
     }
+
+    public function findOneByIdWithCategory(int $id): ?Advertisement
+    {
+        return $this->createQueryBuilder('a')
+            ->leftJoin('a.Category', 'c')
+            ->addSelect('c')
+            ->andWhere('a.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

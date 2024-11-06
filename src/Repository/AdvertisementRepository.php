@@ -3,7 +3,9 @@
 namespace App\Repository;
 
 use App\Entity\Advertisement;
+use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,12 +18,11 @@ class AdvertisementRepository extends ServiceEntityRepository
         parent::__construct($registry, Advertisement::class);
     }
 
-    public function findAllOrderedByDate(): mixed
+    public function queryAllOrderedByDate(): Query
     {
         return $this->createQueryBuilder('c')
             ->orderBy('c.createdAt', 'DESC')
-            ->getQuery()
-            ->getResult();
+            ->getQuery();
     }
 
     public function findAllOrderedByDateWithCategory(): mixed
@@ -32,5 +33,14 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
+    }
+
+    public function queryAllAdByCategory(Category $category): Query
+    {
+        return $this->createQueryBuilder('a')
+            ->innerJoin('a.Category', 'c')
+            ->andWhere('c.id = :id')
+            ->setParameter('id', $category->getId())
+            ->getQuery();
     }
 }

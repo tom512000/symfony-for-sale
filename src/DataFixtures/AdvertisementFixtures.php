@@ -14,7 +14,7 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
     {
         $categories = CategoryStory::getPool('categories');
 
-        AdvertisementFactory::createMany(10, function () use ($categories) {
+        AdvertisementFactory::createMany(1000, function () use ($categories) {
             return [
                 'category' => $categories[array_rand($categories)],
             ];

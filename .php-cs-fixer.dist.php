@@ -10,4 +10,5 @@ return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
     ])
-    ->setFinder($finder);
+    ->setFinder($finder)
+    ->setCacheFile(__DIR__.'/var/cache/php-cs-fixer.cache');

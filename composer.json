@@ -54,7 +54,8 @@
             "php-http/discovery": true,
             "symfony/flex": true,
             "symfony/runtime": true,
-            "phpro/grumphp": true
+            "phpro/grumphp": true,
+            "phpstan/extension-installer": true
         },
         "sort-packages": true
     },
@@ -95,12 +96,13 @@
             "symfony serve"
         ],
         "test:csfixer": [
-            "php-cs-fixer fix --dry-run"
+            "php-cs-fixer fix --dry-run --quiet"
         ],
         "fix:csfixer": [
             "php-cs-fixer fix"
         ],
         "test:phpstan": [
+            "codecept build",
             "phpstan analyse"
         ],
         "test:twig": [
@@ -158,10 +160,13 @@
         "codeception/codeception": "^5.1",
         "codeception/module-asserts": "^3.0",
         "codeception/module-doctrine": "^3.1",
+        "codeception/module-phpbrowser": "*",
         "codeception/module-symfony": "^3.4",
         "doctrine/doctrine-fixtures-bundle": "^3.6",
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpro/grumphp": "^2.7",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^1.12",
         "phpstan/phpstan-symfony": "^1.4",
         "phpunit/phpunit": "^10.5",
         "symfony/browser-kit": "7.1.*",
@@ -172,7 +177,6 @@
         "symfony/stopwatch": "7.1.*",
         "symfony/web-profiler-bundle": "7.1.*",
         "vincentlanglet/twig-cs-fixer": "^3.0",
-        "zenstruck/foundry": "^2.0",
-        "codeception/module-phpbrowser": "*"
+        "zenstruck/foundry": "^2.0"
     }
 }

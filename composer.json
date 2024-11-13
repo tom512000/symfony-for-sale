@@ -116,13 +116,21 @@
             "@test:csfixer",
             "@test:phpstan",
             "@test:twig",
-            "@test:yaml"
+            "@test:yaml",
+            "@test:codeception"
         ],
         "db": [
             "php bin/console doctrine:database:drop --force --if-exists",
             "php bin/console doctrine:database:create",
             "php bin/console doctrine:migrations:migrate --no-interaction",
             "php bin/console doctrine:fixtures:load --no-interaction"
+        ],
+        "test:codeception": [
+            "php vendor/bin/codecept clean",
+            "php bin/console doctrine:database:drop --force --quiet --env=test",
+            "php bin/console doctrine:database:create --quiet --env=test",
+            "php bin/console doctrine:schema:create --quiet --env=test",
+            "php vendor/bin/codecept run"
         ]
     },
     "scripts-descriptions": {
@@ -134,7 +142,8 @@
         "fix:twig": "Fix Twig templates syntax",
         "test:yaml": "Check YAML syntax",
         "test": "Run all tests",
-        "db": "Drop database, create database, run migrations and load fixtures"
+        "db": "Drop database, create database, run migrations and load fixtures",
+        "test:codeception": "Run Codeception tests"
     },
     "conflict": {
         "symfony/symfony": "*"

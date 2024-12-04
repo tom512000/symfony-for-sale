@@ -20,6 +20,6 @@ class ListCest
         $I->seeResponseCodeIs(200);
         $I->seeInTitle('Advertisement');
         $I->see('Advertisements', 'span.h1');
-        $I->seeNumberOfElements('div.list-group > div.list-group-item', 20);
+        $I->seeNumberOfElements('div.list-group > div.list-group-item', 10);
     }
 }

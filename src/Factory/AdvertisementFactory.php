@@ -37,7 +37,7 @@ final class AdvertisementFactory extends PersistentProxyObjectFactory
             'price' => self::faker()->numberBetween(0, 1500),
             'location' => self::faker()->city(),
             'createdAt' => self::faker()->dateTimeBetween('now', '+2 months'),
-            'category' => CategoryFactory::random(),
+            'category' => CategoryFactory::createOne(),
         ];
     }
 

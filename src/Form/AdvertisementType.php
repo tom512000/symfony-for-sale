@@ -9,6 +9,9 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\PositiveOrZero;
 
 class AdvertisementType extends AbstractType
 {
@@ -16,31 +19,70 @@ class AdvertisementType extends AbstractType
     {
         $builder
             ->add('title', TextType::class, [
-                'attr' => [
-                    'min' => 10,
-                    'max' => 100,
+                'required' => true,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le titre est obligatoire.',
+                    ]),
+                    new Length([
+                        'min' => 10,
+                        'max' => 100,
+                        'minMessage' => 'Le titre doit comporter au moins {{ limit }} caractères.',
+                        'maxMessage' => 'Le titre ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
                 ],
             ])
             ->add('description', TextType::class, [
-                'attr' => [
-                    'min' => 20,
-                    'max' => 1000,
+                'required' => true,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'La description est obligatoire.',
+                    ]),
+                    new Length([
+                        'min' => 20,
+                        'max' => 1000,
+                        'minMessage' => 'La description doit comporter au moins {{ limit }} caractères.',
+                        'maxMessage' => 'La description ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
                 ],
             ])
             ->add('price', TextType::class, [
+                'required' => true,
                 'attr' => [
                     'min' => 0,
                 ],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le prix est obligatoire.',
+                    ]),
+                    new PositiveOrZero([
+                        'message' => 'Le prix doit être un nombre positif ou zéro.',
+                    ]),
+                ],
             ])
             ->add('location', TextType::class, [
-                'attr' => [
-                    'min' => 2,
-                    'max' => 100,
+                'required' => true,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le lieu est obligatoire.',
+                    ]),
+                    new Length([
+                        'min' => 2,
+                        'max' => 100,
+                        'minMessage' => 'Le lieu doit comporter au moins {{ limit }} caractères.',
+                        'maxMessage' => 'Le lieu ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
                 ],
             ])
             ->add('category', EntityType::class, [
+                'required' => true,
                 'class' => Category::class,
                 'choice_label' => 'name',
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'La catégorie est obligatoire.',
+                    ]),
+                ],
             ])
         ;
     }

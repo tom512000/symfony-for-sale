@@ -15,6 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class AdvertisementController extends AbstractController
 {
+    #[Route('/', name: 'app_home')]
     #[Route('/advertisement', name: 'app_advertisement')]
     public function index(AdvertisementRepository $advertisementRepository, PaginatorInterface $paginator, Request $request): Response
     {

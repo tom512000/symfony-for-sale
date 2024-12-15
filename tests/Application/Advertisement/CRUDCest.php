@@ -12,7 +12,7 @@ class CRUDCest
     {
     }
 
-    public function testCreateAdvertisement(ApplicationTester $I): void
+    public function testCreateAndDeleteAdvertisement(ApplicationTester $I): void
     {
         $I->amOnPage('/advertisement/new');
         $I->seeResponseCodeIs(200);
@@ -30,11 +30,21 @@ class CRUDCest
         ]);
         $I->seeResponseCodeIs(200);
         $I->seeInRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
-        $I->amOnPage('/advertisement/1');
+
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
+        $advertisementId = $advertisement->getId();
+
+        $I->amOnPage('/advertisement/'.$advertisementId);
         $I->seeResponseCodeIs(200);
         $I->see('Carrefour Marque Repère', 'h5.card-title');
         $I->see('200 €', 'p.btn.btn-primary');
         $I->see('Pub pour Carrefour (J\'optimisme)', 'p.card-text');
         $I->see($randomCategory->_real()->getName(), 'p.btn.btn-secondary');
+
+        $I->submitForm('form', [], 'button.btn-danger');
+
+        $I->dontSeeInRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
+
+        $I->seeInCurrentUrl('/advertisement');
     }
 }

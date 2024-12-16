@@ -3,6 +3,7 @@
 namespace App\Tests\Application\Advertisement;
 
 use App\Entity\Advertisement;
+use App\Factory\AdvertisementFactory;
 use App\Story\CategoryStory;
 use App\Tests\Support\ApplicationTester;
 
@@ -12,7 +13,7 @@ class CRUDCest
     {
     }
 
-    public function testCreateAndDeleteAdvertisement(ApplicationTester $I): void
+    public function testCreateAdvertisement(ApplicationTester $I): void
     {
         $I->amOnPage('/advertisement/new');
         $I->seeResponseCodeIs(200);
@@ -40,11 +41,39 @@ class CRUDCest
         $I->see('200 €', 'p.btn.btn-primary');
         $I->see('Pub pour Carrefour (J\'optimisme)', 'p.card-text');
         $I->see($randomCategory->_real()->getName(), 'p.btn.btn-secondary');
+    }
 
+    public function testDeleteAdvertisement(ApplicationTester $I): void
+    {
+        AdvertisementFactory::createOne([
+            'title' => 'E.LECLERC',
+        ]);
+
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'E.LECLERC']);
+        $advertisementId = $advertisement->getId();
+
+        $I->amOnPage('/advertisement/'.$advertisementId);
         $I->submitForm('form', [], 'button.btn-danger');
-
-        $I->dontSeeInRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
-
+        $I->dontSeeInRepository(Advertisement::class, ['title' => 'E.LECLERC']);
         $I->seeInCurrentUrl('/advertisement');
+    }
+
+    public function testUpdateAdvertisement(ApplicationTester $I): void
+    {
+        AdvertisementFactory::createOne([
+            'title' => 'E.LECLERC',
+        ]);
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'E.LECLERC']);
+        $advertisementId = $advertisement->getId();
+
+        $I->amOnPage('/advertisement/'.$advertisementId.'/edit');
+
+        $I->submitForm('form', [
+            'advertisement[title]' => 'Carrefourrrrrrrr'
+        ]);
+        $I->seeResponseCodeIs(200);
+        $I->seeInRepository(Advertisement::class, ['title' => 'Carrefourrrrrrrr']);
+
+        $I->amOnPage('/advertisement/'.$advertisementId);
     }
 }

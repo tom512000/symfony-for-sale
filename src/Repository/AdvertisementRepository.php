@@ -18,10 +18,13 @@ class AdvertisementRepository extends ServiceEntityRepository
         parent::__construct($registry, Advertisement::class);
     }
 
-    public function queryAllOrderedByDate(): Query
+    public function queryAllOrderedByDate(?string $query): Query
     {
         return $this->createQueryBuilder('c')
+            ->orWhere('c.title LIKE :query')
+            ->orWhere('c.description LIKE :query')
             ->orderBy('c.createdAt', 'DESC')
+            ->setParameter('query', '%'.$query.'%')
             ->getQuery();
     }
 

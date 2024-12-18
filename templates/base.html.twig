@@ -36,6 +36,11 @@
 {# <a class="nav-link" aria-disabled="true">Disabled</a> #}
 {# </li> #}
                     </ul>
+                    <div class="w-100 d-flex justify-content-end">
+                        <form method="get" action={{ path("app_advertisement") }}>
+                            <input type="text" name="search" class="form-control" value="{{ app.request.query.get('search') }}" placeholder="Rechercher..." aria-label="search">
+                        </form>
+                    </div>
                 </div>
             </div>
         </nav>

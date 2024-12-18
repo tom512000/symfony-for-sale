@@ -18,7 +18,7 @@ class AdvertisementController extends AbstractController
     #[Route('/advertisement', name: 'app_advertisement')]
     public function index(AdvertisementRepository $advertisementRepository, PaginatorInterface $paginator, Request $request): Response
     {
-        $query = $advertisementRepository->queryAllOrderedByDate();
+        $query = $advertisementRepository->queryAllOrderedByDate($request->query->get('search'));
 
         $pagination = $paginator->paginate(
             $query,

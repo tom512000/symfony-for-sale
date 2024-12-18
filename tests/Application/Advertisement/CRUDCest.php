@@ -69,7 +69,7 @@ class CRUDCest
         $I->amOnPage('/advertisement/'.$advertisementId.'/edit');
 
         $I->submitForm('form', [
-            'advertisement[title]' => 'Carrefourrrrrrrr'
+            'advertisement[title]' => 'Carrefourrrrrrrr',
         ]);
         $I->seeResponseCodeIs(200);
         $I->seeInRepository(Advertisement::class, ['title' => 'Carrefourrrrrrrr']);

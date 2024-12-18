@@ -132,7 +132,8 @@
             "php bin/console doctrine:database:drop --force --quiet --env=test",
             "php bin/console doctrine:database:create --quiet --env=test",
             "php bin/console doctrine:schema:create --quiet --env=test",
-            "php vendor/bin/codecept run"
+            "php vendor/bin/codecept run --group available",
+            "php vendor/bin/codecept run --skip-group available"
         ]
     },
     "scripts-descriptions": {

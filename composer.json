@@ -95,6 +95,9 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
+        "stop": [
+            "symfony server:stop"
+        ],
         "test:csfixer": [
             "php-cs-fixer fix --dry-run --quiet"
         ],
@@ -114,6 +117,14 @@
         "test:yaml": [
             "php bin/console lint:yaml config/"
         ],
+        "test:codeception": [
+            "php vendor/bin/codecept clean",
+            "php bin/console doctrine:database:drop --force --quiet --env=test",
+            "php bin/console doctrine:database:create --quiet --env=test",
+            "php bin/console doctrine:schema:create --quiet --env=test",
+            "php vendor/bin/codecept run --group available",
+            "php vendor/bin/codecept run --skip-group available"
+        ],
         "test": [
             "@test:csfixer",
             "@test:phpstan",
@@ -126,27 +137,20 @@
             "php bin/console doctrine:database:create",
             "php bin/console doctrine:migrations:migrate --no-interaction",
             "php bin/console doctrine:fixtures:load --no-interaction"
-        ],
-        "test:codeception": [
-            "php vendor/bin/codecept clean",
-            "php bin/console doctrine:database:drop --force --quiet --env=test",
-            "php bin/console doctrine:database:create --quiet --env=test",
-            "php bin/console doctrine:schema:create --quiet --env=test",
-            "php vendor/bin/codecept run --group available",
-            "php vendor/bin/codecept run --skip-group available"
         ]
     },
     "scripts-descriptions": {
         "start": "Start the Symfony local web server",
+        "stop": "Stop the Symfony local web server",
         "test:csfixer": "Check coding standards with PHP CS Fixer",
         "fix:csfixer": "Fix coding standards with PHP CS Fixer",
         "test:phpstan": "Check PHPStan static analysis",
         "test:twig": "Check Twig templates syntax",
         "fix:twig": "Fix Twig templates syntax",
         "test:yaml": "Check YAML syntax",
+        "test:codeception": "Run Codeception tests",
         "test": "Run all tests",
-        "db": "Drop database, create database, run migrations and load fixtures",
-        "test:codeception": "Run Codeception tests"
+        "db": "Drop database, create database, run migrations and load fixtures"
     },
     "conflict": {
         "symfony/symfony": "*"

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "649b5412455ad13ad7f64b7ca87f883c",
+    "content-hash": "dcbd8dbde23017421a1586274004eb24",
     "packages": [
         {
             "name": "behat/transliterator",

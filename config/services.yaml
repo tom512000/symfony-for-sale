@@ -20,5 +20,13 @@ services:
             - '../src/Entity/'
             - '../src/Kernel.php'
 
+    App\Twig\Extension\DateFormatterExtension:
+        tags: [ 'twig.extension' ]
+
+    App\Twig\Runtime\DateFormatterExtensionRuntime:
+        arguments:
+            $clock: '@clock'
+        tags: [ 'twig.runtime' ]
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

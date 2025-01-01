@@ -33,8 +33,8 @@ final class AdvertisementFactory extends PersistentProxyObjectFactory
     {
         return [
             'title' => self::faker()->text(100),
-            'description' => self::faker()->text(500),
-            'price' => self::faker()->numberBetween(0, 1500),
+            'description' => self::faker()->text(1000),
+            'price' => self::faker()->numberBetween(0, 2000),
             'location' => self::faker()->city(),
             'createdAt' => self::faker()->dateTimeBetween('now', '+2 months'),
             'category' => CategoryFactory::createOne(),

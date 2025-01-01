@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Tests\Application;
 
 use App\Factory\AdvertisementFactory;
@@ -18,15 +17,15 @@ class SearchCest
     public function testSearchTerm(ApplicationTester $I): void
     {
         AdvertisementFactory::createMany(10, [
-            "title" => "Carrefour"
+            'title' => 'Carrefour',
         ]);
 
         $I->amOnPage('/advertisement');
 
         $I->submitForm('form', [
-            'search' => "Carrefour"
+            'search' => 'Carrefour',
         ]);
 
-        $I->seeNumberOfElements("div.list-group-item", 10);
+        $I->seeNumberOfElements('div.list-group-item', 10);
     }
 }

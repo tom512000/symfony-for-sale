@@ -34,16 +34,23 @@ class AdvertisementController extends AbstractController
     #[Route('/advertisement/new', name: 'app_advertisement_new')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(AdvertisementType::class);
+        $advertisement = new Advertisement();
+        $form = $this->createForm(AdvertisementType::class, $advertisement);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $advertisement = $form->getData();
+            $category = $form->get('category')->getData();
+            $advertisement->setCategory($category);
+
             $entityManager->persist($advertisement);
             $entityManager->flush();
 
             return $this->redirectToRoute('app_advertisement_show', [
                 'id' => $advertisement->getId(),
+            ]);
+        } elseif ($form->isSubmitted() && !$form->isValid()) {
+            return $this->render('advertisement/new.html.twig', [
+                'form' => $form->createView(),
             ]);
         }
 

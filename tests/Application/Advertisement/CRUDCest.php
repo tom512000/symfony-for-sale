@@ -3,14 +3,21 @@
 namespace App\Tests\Application\Advertisement;
 
 use App\Entity\Advertisement;
+use App\Entity\Category;
 use App\Factory\AdvertisementFactory;
-use App\Story\CategoryStory;
 use App\Tests\Support\ApplicationTester;
 
 class CRUDCest
 {
     public function _before(ApplicationTester $I): void
     {
+        $category1 = new Category();
+        $category1->setName('Électroménager');
+        $I->haveInRepository($category1);
+
+        $category2 = new Category();
+        $category2->setName('Informatique');
+        $I->haveInRepository($category2);
     }
 
     public function testCreateAdvertisement(ApplicationTester $I): void
@@ -19,61 +26,104 @@ class CRUDCest
         $I->seeResponseCodeIs(200);
         $I->seeInTitle('Nouvelle Annonce');
         $I->see('Créer une nouvelle annonce', 'span.h1');
-        $categories = CategoryStory::getPool('categories');
-        $randomCategory = $categories[array_rand($categories)];
 
-        $I->submitForm('form', [
-            'advertisement[title]' => 'Carrefour Marque Repère',
-            'advertisement[price]' => 200,
-            'advertisement[description]' => 'Pub pour Carrefour (J\'optimisme)',
-            'advertisement[location]' => '1 rue du Boulgour, Cernay, 51100',
-            'advertisement[category]' => $randomCategory->_real()->getId(),
-        ]);
+        $category = $I->grabEntityFromRepository(Category::class, ['name' => 'Électroménager']);
+        $I->assertNotNull($category, 'Aucune catégorie trouvée');
+        $categoryName = $category->getName();
+
+        $I->fillField('Titre de l\'annonce', 'Carrefour Marque Repère');
+        $I->fillField('Prix', 200);
+        $I->fillField('Description de l\'annonce', 'Pub pour Carrefour (J\'optimisme)');
+        $I->fillField('Lieu', '1 rue du Boulgour, Cernay, 51100');
+        $I->selectOption('Catégorie', $categoryName);
+        $I->click('Enregistrer');
+
         $I->seeResponseCodeIs(200);
         $I->seeInRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
+    }
 
-        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'Carrefour Marque Repère']);
+    public function testShowAdvertisement(ApplicationTester $I): void
+    {
+        $category = $I->grabEntityFromRepository(Category::class, ['name' => 'Informatique']);
+        $I->assertNotNull($category, 'Aucune catégorie trouvée');
+
+        AdvertisementFactory::createOne([
+            'title' => 'Auchan',
+            'price' => 150,
+            'description' => 'Pub pour Auchan (Bah ouais)',
+            'location' => '1 rue du Couscous, Epernay, 51200',
+            'category' => $category,
+        ]);
+
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'Auchan']);
         $advertisementId = $advertisement->getId();
 
         $I->amOnPage('/advertisement/'.$advertisementId);
         $I->seeResponseCodeIs(200);
-        $I->see('Carrefour Marque Repère', 'h5.card-title');
-        $I->see('200 €', 'p.btn.btn-primary');
-        $I->see('Pub pour Carrefour (J\'optimisme)', 'p.card-text');
-        $I->see($randomCategory->_real()->getName(), 'p.btn.btn-secondary');
-    }
-
-    public function testDeleteAdvertisement(ApplicationTester $I): void
-    {
-        AdvertisementFactory::createOne([
-            'title' => 'E.LECLERC',
-        ]);
-
-        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'E.LECLERC']);
-        $advertisementId = $advertisement->getId();
-
-        $I->amOnPage('/advertisement/'.$advertisementId);
-        $I->submitForm('form', [], 'button.btn-danger');
-        $I->dontSeeInRepository(Advertisement::class, ['title' => 'E.LECLERC']);
-        $I->seeInCurrentUrl('/advertisement');
+        $I->see('Auchan', 'h2.card-title');
+        $I->see('150 €', 'p.btn.btn-primary');
+        $I->see('Pub pour Auchan (Bah ouais)', 'p.card-text');
+        $I->see('1 rue du Couscous, Epernay, 51200', 'h5.card-text');
+        $I->see('Informatique', 'p.btn.btn-secondary');
     }
 
     public function testUpdateAdvertisement(ApplicationTester $I): void
     {
+        $category = $I->grabEntityFromRepository(Category::class, ['name' => 'Informatique']);
+        $I->assertNotNull($category, 'Aucune catégorie trouvée');
+
         AdvertisementFactory::createOne([
-            'title' => 'E.LECLERC',
+            'title' => 'Auchan',
+            'price' => 150,
+            'description' => 'Pub pour Auchan (Bah ouais)',
+            'location' => '1 rue du Couscous, Epernay, 51200',
+            'category' => $category,
         ]);
-        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'E.LECLERC']);
+
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'Auchan']);
         $advertisementId = $advertisement->getId();
 
-        $I->amOnPage('/advertisement/'.$advertisementId.'/edit');
-
-        $I->submitForm('form', [
-            'advertisement[title]' => 'Carrefourrrrrrrr',
-        ]);
+        $I->amOnPage('/advertisement/'.$advertisementId);
         $I->seeResponseCodeIs(200);
-        $I->seeInRepository(Advertisement::class, ['title' => 'Carrefourrrrrrrr']);
+        $I->click('Modifier');
+
+        $I->seeInCurrentUrl('/advertisement/'.$advertisementId.'/edit');
+        $I->seeResponseCodeIs(200);
+
+        $category = $I->grabEntityFromRepository(Category::class, ['name' => 'Électroménager']);
+        $I->assertNotNull($category, 'Aucune catégorie trouvée');
+        $categoryName = $category->getName();
+
+        $I->fillField('Titre de l\'annonce', 'Aldi');
+        $I->fillField('Prix', 250);
+        $I->fillField('Description de l\'annonce', 'Pub pour Aldi (Bah nan)');
+        $I->fillField('Lieu', '1 rue de la Semoule, Reims, 51170');
+        $I->selectOption('Catégorie', $categoryName);
+        $I->click('Enregistrer');
+
+        $I->seeInRepository(Advertisement::class, ['title' => 'Aldi']);
+    }
+
+    public function testDeleteAdvertisement(ApplicationTester $I): void
+    {
+        $category = $I->grabEntityFromRepository(Category::class, ['name' => 'Informatique']);
+        $I->assertNotNull($category, 'Aucune catégorie trouvée');
+
+        AdvertisementFactory::createOne([
+            'title' => 'Auchan',
+            'price' => 150,
+            'description' => 'Pub pour Auchan (Bah ouais)',
+            'location' => '1 rue du Couscous, Epernay, 51200',
+            'category' => $category,
+        ]);
+
+        $advertisement = $I->grabEntityFromRepository(Advertisement::class, ['title' => 'Auchan']);
+        $advertisementId = $advertisement->getId();
 
         $I->amOnPage('/advertisement/'.$advertisementId);
+        $I->seeResponseCodeIs(200);
+        $I->click('Supprimer');
+        $I->dontSeeInRepository(Advertisement::class, ['title' => 'Auchan']);
+        $I->seeInCurrentUrl('/advertisement');
     }
 }

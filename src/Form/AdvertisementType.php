@@ -6,6 +6,7 @@ use App\Entity\Advertisement;
 use App\Entity\Category;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -46,11 +47,12 @@ class AdvertisementType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('price', TextType::class, [
+            ->add('price', NumberType::class, [
                 'required' => true,
                 'attr' => [
                     'min' => 0,
                 ],
+                'scale' => 2,
                 'constraints' => [
                     new NotBlank([
                         'message' => 'Le prix est obligatoire.',
@@ -78,6 +80,7 @@ class AdvertisementType extends AbstractType
                 'required' => true,
                 'class' => Category::class,
                 'choice_label' => 'name',
+                'choice_value' => 'id',
                 'constraints' => [
                     new NotBlank([
                         'message' => 'La catégorie est obligatoire.',

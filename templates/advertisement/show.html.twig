@@ -5,7 +5,8 @@
 {% block body %}
     <div class="card w-75 mb-3">
         <div class="card-body">
-            <h5 class="card-title">{{ advertisement.title }}</h5>
+            <h2 class="card-title">{{ advertisement.title }}</h2>
+            <h5 class="card-text">{{ advertisement.location }}</h5>
             <p class="card-text">{{ advertisement.description }}</p>
             <p class="btn btn-primary">{{ advertisement.price }} &euro;</p>
             <p class="btn btn-secondary">{{ advertisement.createdAt|date('H:i:s d-m-Y') }}</p>
@@ -17,7 +18,7 @@
             <p class="btn btn-secondary">{{ advertisement.category.name }}</p>
 
             <div class="d-flex gap-2">
-                <a href="{{ path('app_advertisement_update', {id: advertisement.id}) }}" class="btn btn-warning">Modifier cette annonce</a>
+                <a href="{{ path('app_advertisement_update', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
                 {{ include('advertisement/_delete.html.twig', {advertisement: advertisement}) }}
             </div>
         </div>

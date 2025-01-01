@@ -11,15 +11,14 @@ class ListCest
     {
     }
 
-    // tests
     public function testAdvertisementList(ApplicationTester $I): void
     {
         AdvertisementFactory::createMany(40);
 
         $I->amOnPage('/advertisement');
         $I->seeResponseCodeIs(200);
-        $I->seeInTitle('Advertisement');
-        $I->see('Advertisements', 'span.h1');
+        $I->seeInTitle('Annonce(s) (10)');
+        $I->see('Annonce(s) (10)', 'h1');
         $I->seeNumberOfElements('div.list-group > div.list-group-item', 10);
     }
 }

@@ -1,14 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Advertisements ({{ pagination.items|length }}){% endblock %}
+{% block title %}Annonce(s) ({{ pagination.items|length }}){% endblock %}
 
 {% block javascripts %}
     {{ knp_pagination_rel_links(pagination) }}
 {% endblock %}
 
+{% block search %}
+    <div class="w-100 d-flex justify-content-end">
+        <form method="get" action={{ path("app_advertisement") }}>
+            <input type="text" name="search" class="form-control" value="{{ app.request.query.get('search') }}" placeholder="Rechercher..." aria-label="search">
+        </form>
+    </div>
+{% endblock %}
+
 {% block body %}
     <div class="list-group mt-3">
-        <h1>Liste des annonces ({{ pagination.items|length }})</h1>
+        <h1>Annonce(s) ({{ pagination.items|length }})</h1>
         {% for advertisement in pagination.items %}
             <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
                 <div class="ms-2 me-auto">
